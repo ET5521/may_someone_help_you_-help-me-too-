@@ -1,0 +1,22 @@
+change robofinal10_ws to your workspace name
+
+1	run in seperate terminal (open world with robot)
+	
+cd ~/robofinal10_ws
+colcon build
+source install/setup.bash
+
+ros2 launch articubot_one launch_sim.launch.py world:=./src/articubot_one/worlds/208exam.world
+
+change 208exam.world to your world
+
+
+2	run in seperate terminal (run original robot teleoperation)
+	
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+
+
+3	run in seperate terminal (run arm teleoperation)
+
+source install/setup.bash
+python3 src/articubot_one/arm_teleop.py
